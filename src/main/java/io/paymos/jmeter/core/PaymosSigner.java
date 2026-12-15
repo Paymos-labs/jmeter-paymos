@@ -47,7 +47,13 @@ public final class PaymosSigner {
      * @param hasEquals whether the parameter was originally written with an {@code =} separator
      */
     public record QueryParam(String name, String value, boolean hasEquals) {
-        /** Validates non-null name and normalizes null value to empty string. */
+        /**
+         * Validates non-null name and normalizes null value to empty string.
+         *
+         * @param name decoded parameter key
+         * @param value decoded parameter value (never {@code null}; empty string when valueless)
+         * @param hasEquals whether the parameter was originally written with an {@code =} separator
+         */
         public QueryParam {
             Objects.requireNonNull(name, "name");
             if (value == null) {

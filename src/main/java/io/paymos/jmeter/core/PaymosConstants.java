@@ -84,7 +84,14 @@ public final class PaymosConstants {
      * @param description human-readable asset description
      */
     public record SupportedAsset(String symbol, String category, int invoiceDecimals, String description) {
-        /** Validates non-null metadata fields. */
+        /**
+         * Validates non-null metadata fields.
+         *
+         * @param symbol uppercase asset ticker
+         * @param category asset class ({@code Stablecoin} or {@code Gold-backed asset})
+         * @param invoiceDecimals invoice decimal places (2 for stablecoins, 6 for {@code XAUT})
+         * @param description human-readable asset description
+         */
         public SupportedAsset {
             Objects.requireNonNull(symbol, "symbol");
             Objects.requireNonNull(category, "category");
@@ -101,7 +108,14 @@ public final class PaymosConstants {
      * @param withdrawalsEnabled whether outgoing withdrawals are supported ({@code false} for NEAR and SUI)
      */
     public record SupportedNetwork(String code, String displayName, boolean depositsEnabled, boolean withdrawalsEnabled) {
-        /** Validates non-null network identifiers. */
+        /**
+         * Validates non-null network identifiers.
+         *
+         * @param code canonical Paymos API network wire code
+         * @param displayName human-readable network name
+         * @param depositsEnabled whether incoming deposits are supported
+         * @param withdrawalsEnabled whether outgoing withdrawals are supported ({@code false} for NEAR and SUI)
+         */
         public SupportedNetwork {
             Objects.requireNonNull(code, "code");
             Objects.requireNonNull(displayName, "displayName");
