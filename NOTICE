@@ -1,0 +1,8 @@
+Paymos Crypto Payments Plugin for Apache JMeter
+Copyright (c) 2026 Paymos Labs (https://paymos.io)
+
+This software is licensed under the MIT License (see LICENSE).
+
+This plugin compiles against Apache JMeter 5.6+ APIs (Apache License, Version 2.0)
+provided at runtime by the user's Apache JMeter installation. No third-party runtime
+dependencies are bundled inside the plugin JAR.
